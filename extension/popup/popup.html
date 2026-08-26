@@ -1,0 +1,116 @@
+<meta charset="utf-8">
+<title>YT Music Downloader</title>
+<link rel="stylesheet" href="../lib/primer.css">
+<link rel="stylesheet" href="popup.css">
+
+<div class="app">
+  <!-- Cabeçalho ------------------------------------------------------- -->
+  <header class="Header">
+    <img class="Header__logo" src="../icons/icon-32.png" alt="">
+    <div class="Header__text">
+      <h1 class="Header__title">YT Music Downloader</h1>
+      <span id="serverStatus" class="Header__status">
+        <span class="StatusDot"></span><span id="serverStatusText">conectando…</span>
+      </span>
+    </div>
+    <button id="refreshBtn" class="Button Button--icon" type="button" title="Atualizar">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7 7 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.501 5.501 0 0 0 8 2.5m-6.188 5.09a.75.75 0 0 1 .833.656 5.501 5.501 0 0 0 9.592 2.97l-1.204-1.204A.25.25 0 0 1 11.104 10h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7 7 0 0 1 1.156 8.424a.75.75 0 0 1 .656-.834"/></svg>
+    </button>
+  </header>
+
+  <!-- Aviso global ---------------------------------------------------- -->
+  <div id="banner" class="Banner" hidden>
+    <svg class="Banner__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368ZM8 5a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0v-2.5A.75.75 0 0 1 8 5m1 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></svg>
+    <span id="bannerText"></span>
+  </div>
+
+  <!-- Vista principal -------------------------------------------------- -->
+  <main id="mainView" class="View">
+    <section class="Box Box--folder">
+      <div class="Box-header">
+        <h2 class="Box-title">Pasta de destino</h2>
+      </div>
+      <div class="Box-body">
+        <div class="FolderField">
+          <svg class="FolderField__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1zm.25 1.75a.25.25 0 0 1 .25-.25H5a.25.25 0 0 1 .2.1l.9 1.2c.33.44.85.7 1.4.7h6.75a.25.25 0 0 1 .25.25v8.5a.25.25 0 0 1-.25.25H2.25a.25.25 0 0 1-.25-.25Z"/></svg>
+          <span id="folderPath" class="FolderField__path">Nenhuma pasta selecionada</span>
+        </div>
+        <div class="Box-actions">
+          <button id="pickFolderBtn" class="Button Button--primary" type="button">Escolher pasta</button>
+          <button id="openFolderBtn" class="Button" type="button" disabled>Abrir no sistema</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="Box Box--quality">
+      <div class="Box-header">
+        <h2 class="Box-title">Qualidade</h2>
+      </div>
+      <div class="Box-body">
+        <select id="qualitySelect" class="FormControl FormControl--block" aria-label="Perfil de qualidade"></select>
+        <p id="qualityHint" class="Box-hint"></p>
+
+        <details id="advanced" class="Advanced">
+          <summary class="Advanced__summary">Conta e cookies</summary>
+          <p class="Box-hint">
+            Usa a sessão do seu navegador. Necessário para conteúdo pago ou restrito;
+            se você tem Premium, pode liberar faixas de bitrate maior.
+          </p>
+          <select id="cookieSelect" class="FormControl FormControl--block" aria-label="Navegador para cookies"></select>
+        </details>
+      </div>
+    </section>
+
+    <section class="Box Box--library">
+      <div class="Box-header Box-header--split">
+        <h2 class="Box-title">
+          Músicas na pasta
+          <span id="trackCount" class="Counter">0</span>
+        </h2>
+        <input id="filterInput" class="FormControl FormControl--sm" type="search"
+               placeholder="Filtrar…" aria-label="Filtrar músicas">
+      </div>
+
+      <ul id="trackList" class="ActionList" role="list"></ul>
+
+      <div id="emptyState" class="Blankslate" hidden>
+        <svg class="Blankslate__icon" viewBox="0 0 16 16" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25"/></svg>
+        <p class="Blankslate__heading">Nenhuma música ainda</p>
+        <p class="Blankslate__text">Abra o <strong>music.youtube.com</strong>, toque uma música e clique em <em>Download Music</em> no player.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vista do seletor de pasta ---------------------------------------- -->
+  <section id="pickerView" class="View" hidden>
+    <div class="Picker-header">
+      <button id="pickerBack" class="Button Button--icon" type="button" title="Voltar">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.75.75 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06"/></svg>
+      </button>
+      <span id="pickerPath" class="Picker-path" title=""></span>
+    </div>
+
+    <div class="Picker-toolbar">
+      <button id="pickerUp" class="Button Button--sm" type="button">Pasta acima</button>
+      <button id="pickerHome" class="Button Button--sm" type="button">Início</button>
+      <button id="pickerNew" class="Button Button--sm" type="button">Nova pasta</button>
+    </div>
+
+    <div id="newFolderRow" class="NewFolder" hidden>
+      <input id="newFolderName" class="FormControl FormControl--grow" type="text"
+             placeholder="Nome da nova pasta" aria-label="Nome da nova pasta" maxlength="80">
+      <button id="newFolderConfirm" class="Button Button--sm Button--primary" type="button">Criar</button>
+      <button id="newFolderCancel" class="Button Button--sm" type="button">Cancelar</button>
+    </div>
+
+    <ul id="dirList" class="ActionList ActionList--picker" role="list"></ul>
+
+    <footer class="Picker-footer">
+      <button id="pickerSelect" class="Button Button--primary Button--block" type="button">
+        Selecionar esta pasta
+      </button>
+    </footer>
+  </section>
+</div>
+
+<script src="popup.js" type="module"></script>

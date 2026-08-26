@@ -1,0 +1,136 @@
+/*
+ * Botão injetado no player do YouTube Music.
+ * A UI do YTM é sempre escura, então as cores do Primer aqui são fixas na
+ * variante que contrasta com fundo escuro (nada de prefers-color-scheme).
+ * Tudo usa !important porque o Polymer do YTM injeta estilos com alta
+ * especificidade nos seus containers.
+ */
+
+#ytbmd-button {
+  position: absolute !important;
+  right: 16px !important;
+  bottom: 16px !important;
+  z-index: 2000 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+
+  box-sizing: border-box !important;
+  min-width: 168px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 20px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 6px rgba(1, 4, 9, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+
+  cursor: pointer !important;
+  user-select: none !important;
+  appearance: none !important;
+  transition: background-color 80ms ease-out, transform 80ms ease-out !important;
+}
+
+#ytbmd-button:hover:not(:disabled) { transform: translateY(-1px) !important; }
+#ytbmd-button:active:not(:disabled) { transform: translateY(0) !important; }
+
+#ytbmd-button:focus-visible {
+  outline: 2px solid #4493f8 !important;
+  outline-offset: 2px !important;
+}
+
+#ytbmd-button:disabled {
+  cursor: default !important;
+  opacity: 0.85 !important;
+}
+
+/* --- estados ------------------------------------------------------- */
+
+/* verde escuro: música ainda não baixada */
+#ytbmd-button.is-download { background-color: #1a7f37 !important; }
+#ytbmd-button.is-download:hover:not(:disabled) { background-color: #1f883d !important; }
+
+/* roxo: música já está na pasta */
+#ytbmd-button.is-remove { background-color: #8250df !important; }
+#ytbmd-button.is-remove:hover:not(:disabled) { background-color: #8957e5 !important; }
+
+/* baixando */
+#ytbmd-button.is-working { background-color: #1a7f37 !important; }
+
+/* helper offline ou erro */
+#ytbmd-button.is-offline { background-color: #6e7781 !important; }
+#ytbmd-button.is-offline:hover:not(:disabled) { background-color: #7d8590 !important; }
+
+/* --- partes internas ------------------------------------------------ */
+
+#ytbmd-button .ytbmd-btn__content {
+  position: relative !important;
+  z-index: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#ytbmd-button .ytbmd-btn__icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+}
+
+#ytbmd-button .ytbmd-btn__icon svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+
+#ytbmd-button .ytbmd-btn__label { display: inline-block !important; }
+
+/* barra de progresso preenchendo o fundo do botão */
+#ytbmd-button .ytbmd-btn__progress {
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  z-index: 0 !important;
+  width: 0 !important;
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  transition: width 200ms ease-out !important;
+}
+
+#ytbmd-button.is-working .ytbmd-btn__progress {
+  animation: ytbmd-pulse 1.6s ease-in-out infinite !important;
+}
+
+@keyframes ytbmd-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ytbmd-button,
+  #ytbmd-button .ytbmd-btn__progress { transition: none !important; animation: none !important; }
+}
+
+/* No player bar (fallback) o espaço vertical é curto: encolhe o botão. */
+ytmusic-player-bar > #ytbmd-button {
+  right: 12px !important;
+  bottom: 50% !important;
+  transform: translateY(50%) !important;
+  height: 28px !important;
+  min-width: 150px !important;
+  font-size: 13px !important;
+}
+
+ytmusic-player-bar > #ytbmd-button:hover:not(:disabled),
+ytmusic-player-bar > #ytbmd-button:active:not(:disabled) {
+  transform: translateY(50%) !important;
+}

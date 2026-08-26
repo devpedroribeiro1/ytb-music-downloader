@@ -1,0 +1,375 @@
+/* Popup — componentes do Primer (Box, Button, Counter, ActionList, Blankslate). */
+
+* { box-sizing: border-box; }
+
+body {
+  width: 380px;
+  max-height: 580px;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--fontStack-sansSerif);
+  font-size: var(--text-body-size-medium);
+  line-height: 1.5;
+  color: var(--fgColor-default);
+  background-color: var(--bgColor-default);
+}
+
+.app { display: flex; flex-direction: column; max-height: 580px; }
+.View { display: flex; flex-direction: column; min-height: 0; }
+[hidden] { display: none !important; }
+
+/* --- Cabeçalho ------------------------------------------------------- */
+.Header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borderColor-default);
+  background-color: var(--bgColor-muted);
+}
+
+.Header__logo { width: 26px; height: 26px; border-radius: var(--borderRadius-small); }
+.Header__text { flex: 1 1 auto; min-width: 0; }
+
+.Header__title {
+  margin: 0;
+  font-size: var(--text-body-size-medium);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.Header__status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-muted);
+}
+
+.StatusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--borderRadius-full);
+  background-color: var(--bgColor-neutral-emphasis);
+  flex: 0 0 auto;
+}
+
+.Header__status.is-online .StatusDot { background-color: var(--bgColor-success-emphasis); }
+.Header__status.is-offline .StatusDot { background-color: var(--bgColor-danger-emphasis); }
+
+/* --- Banner ---------------------------------------------------------- */
+.Banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-attention);
+  background-color: var(--bgColor-attention-muted);
+  border-bottom: 1px solid var(--borderColor-attention-muted);
+}
+
+.Banner__icon { flex: 0 0 auto; margin-top: 2px; }
+
+/* --- Botões ---------------------------------------------------------- */
+.Button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: var(--text-body-size-medium);
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--fgColor-default);
+  background-color: var(--button-default-bgColor-rest);
+  border: 1px solid var(--button-default-borderColor-rest);
+  border-radius: var(--borderRadius-medium);
+  box-shadow: var(--shadow-resting-small);
+  cursor: pointer;
+  transition: background-color 80ms ease-out;
+}
+
+.Button:hover:not(:disabled) { background-color: var(--button-default-bgColor-hover); }
+.Button:focus-visible { outline: 2px solid var(--focus-outlineColor); outline-offset: -1px; }
+.Button:disabled { cursor: default; opacity: 0.6; }
+
+.Button--primary {
+  color: var(--fgColor-onEmphasis);
+  background-color: var(--bgColor-success-emphasis);
+  border-color: rgba(31, 35, 40, 0.15);
+}
+
+.Button--primary:hover:not(:disabled) { background-color: var(--bgColor-success-emphasis-hover); }
+
+.Button--icon { width: 32px; padding: 0; flex: 0 0 auto; color: var(--fgColor-muted); }
+.Button--sm { height: 28px; padding: 0 8px; font-size: var(--text-body-size-small); }
+.Button--block { width: 100%; }
+
+.Button--danger {
+  color: var(--fgColor-danger);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.Button--danger:hover:not(:disabled) {
+  color: var(--fgColor-onEmphasis);
+  background-color: var(--bgColor-danger-emphasis);
+}
+
+/* --- Box ------------------------------------------------------------- */
+.Box { border-bottom: 1px solid var(--borderColor-default); }
+.Box--library { display: flex; flex-direction: column; min-height: 0; border-bottom: 0; }
+
+.Box-header { padding: 12px 16px 8px; }
+
+.Box-header--split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.Box-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--text-body-size-small);
+  font-weight: 600;
+  color: var(--fgColor-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.Box-body { padding: 0 16px 12px; }
+
+.Box-hint {
+  margin: 6px 0 0;
+  font-size: var(--text-body-size-small);
+  line-height: 1.4;
+  color: var(--fgColor-muted);
+}
+.Box-actions { display: flex; gap: 8px; margin-top: 8px; }
+.Box-actions .Button { flex: 1 1 0; }
+
+/* --- Counter --------------------------------------------------------- */
+.Counter {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  color: var(--fgColor-default);
+  background-color: var(--bgColor-neutral-muted);
+  border-radius: var(--borderRadius-full);
+}
+
+/* --- Campo da pasta -------------------------------------------------- */
+.FolderField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: var(--text-body-size-small);
+  background-color: var(--bgColor-inset);
+  border: 1px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+}
+
+.FolderField__icon { flex: 0 0 auto; color: var(--fgColor-muted); }
+
+.FolderField__path {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl; /* mantém o fim do caminho visível */
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+.FolderField__path.is-empty { direction: ltr; font-family: inherit; color: var(--fgColor-muted); }
+
+/* --- FormControl ----------------------------------------------------- */
+.FormControl {
+  width: 130px;
+  height: 28px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-default);
+  background-color: var(--bgColor-default);
+  border: 1px solid var(--borderColor-default);
+  border-radius: var(--borderRadius-medium);
+}
+
+.FormControl--block { width: 100%; height: 32px; }
+
+.Advanced { margin-top: 10px; }
+
+.Advanced__summary {
+  font-size: var(--text-body-size-small);
+  font-weight: 500;
+  color: var(--fgColor-accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.Advanced__summary::-webkit-details-marker { display: none; }
+.Advanced__summary::before { content: '▸ '; }
+.Advanced[open] .Advanced__summary::before { content: '▾ '; }
+
+.FormControl:focus { outline: 2px solid var(--focus-outlineColor); outline-offset: -1px; border-color: transparent; }
+.FormControl::placeholder { color: var(--fgColor-muted); }
+
+/* --- ActionList ------------------------------------------------------ */
+.ActionList {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ActionList-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--borderRadius-medium);
+}
+
+.ActionList-item:hover { background-color: var(--bgColor-muted); }
+
+.ActionList-item__icon { flex: 0 0 auto; color: var(--fgColor-done); }
+.ActionList-item__main { flex: 1 1 auto; min-width: 0; }
+
+.ActionList-item__title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-body-size-medium);
+}
+
+.ActionList-item__meta {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-muted);
+}
+
+.ActionList-item__remove {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  transition: opacity 80ms ease-out;
+}
+
+.ActionList-item:hover .ActionList-item__remove,
+.ActionList-item__remove:focus-visible { opacity: 1; }
+
+/* --- Blankslate ------------------------------------------------------ */
+.Blankslate { padding: 28px 24px 36px; text-align: center; }
+.Blankslate__icon { color: var(--fgColor-muted); opacity: 0.6; }
+
+.Blankslate__heading {
+  margin: 8px 0 4px;
+  font-size: var(--text-body-size-medium);
+  font-weight: 600;
+}
+
+.Blankslate__text {
+  margin: 0;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-muted);
+}
+
+/* --- Seletor de pasta ------------------------------------------------ */
+.Picker-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borderColor-default);
+}
+
+.Picker-path {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  font-size: var(--text-body-size-small);
+  color: var(--fgColor-muted);
+}
+
+.Picker-toolbar {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--borderColor-muted);
+}
+
+.NewFolder {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  background-color: var(--bgColor-muted);
+  border-bottom: 1px solid var(--borderColor-muted);
+}
+
+.FormControl--grow { flex: 1 1 auto; width: auto; min-width: 0; }
+
+.ActionList--picker { max-height: 320px; padding-top: 8px; }
+
+.ActionList--picker .ActionList-item {
+  cursor: pointer;
+  border: 0;
+  width: 100%;
+  background: none;
+  font-family: inherit;
+  font-size: var(--text-body-size-medium);
+  color: var(--fgColor-default);
+  text-align: left;
+}
+
+.ActionList--picker .ActionList-item__icon { color: var(--fgColor-muted); }
+
+.Picker-footer {
+  flex: 0 0 auto;
+  padding: 12px;
+  border-top: 1px solid var(--borderColor-default);
+  background-color: var(--bgColor-muted);
+}
+
+/* --- Spinner --------------------------------------------------------- */
+.Spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--borderColor-default);
+  border-top-color: var(--fgColor-accent);
+  border-radius: var(--borderRadius-full);
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .Spinner { animation: none; }
+  .Button, .ActionList-item__remove { transition: none; }
+}

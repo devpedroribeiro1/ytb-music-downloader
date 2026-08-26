@@ -1,0 +1,20 @@
+{
+  "name": "ytbmd-helper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Helper local que baixa as músicas do YouTube Music e mantém a pasta da biblioteca.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "update-backend": "node -e \"require('youtube-dl-exec').update().then(r=>console.log(r.stdout||r.stderr))\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "deno": "^2.9.5",
+    "ffmpeg-static": "^5.2.0",
+    "youtube-dl-exec": "^3.1.13"
+  }
+}
